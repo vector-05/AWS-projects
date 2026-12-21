@@ -16,6 +16,11 @@ AWS-projects/
 │   ├── AWS_DB_Aurora_WebApp.md
 │   ├── AWS_DynamoDB.md
 │   └── AWS_DynamoDB_Query.md
+├── AWS_EKS/
+│   ├── AWS_EKS.md
+│   ├── AWS_EKS_DEPLOYMENT.md
+│   ├── AWS_EKS_DEPLOYED_BACKEND.md
+│   └── AWS_K8s_MANIFESTS.md
 ├── AWS_VPC/
 │   ├── AWS_VPC.md
 │   ├── VPC_Connectivity_Test.md
@@ -80,3 +85,13 @@ End-to-end serverless three-tier architecture (`CloudMesh-3`) connecting a stati
 | [`AWS_Web_App.md`](AWS_Web_App/AWS_Web_App.md) | Build a Three-Tier Web App | Wired the S3 static frontend (`index.html`, `style.css`, `script.js`), API Gateway, Lambda, and DynamoDB together, resolving caching and CORS across both API Gateway and Lambda. |
 
 *(Note: CloudFront setup from the presentation tier was intentionally bypassed due to account verification, so S3 static website hosting serves the frontend directly.)*
+
+### 5. Kubernetes with AWS EKS (`AWS_EKS/`)
+A 4-part containerization and orchestration series covering EKS cluster provisioning, Docker/ECR packaging, Kubernetes YAML manifests, and backend deployment.
+
+| File | Project | Summary |
+| :--- | :--- | :--- |
+| [`AWS_EKS.md`](AWS_EKS/AWS_EKS.md) | Launch a Kubernetes Cluster | Provisioned an EKS cluster (`nextwork-eks-cluster`, v1.33) and 3-node `t3.micro` managed node group via `eksctl` and CloudFormation, configured IAM access entries, and verified node self-healing. |
+| [`AWS_EKS_DEPLOYMENT.md`](AWS_EKS/AWS_EKS_DEPLOYMENT.md) | Set Up Kubernetes Deployment | Cloned and containerized the Flask backend (`nextwork-flask-backend`) using Docker, resolved `ec2-user` Docker permissions, and pushed the image to Amazon ECR. |
+| [`AWS_K8s_MANIFESTS.md`](AWS_EKS/AWS_K8s_MANIFESTS.md) | Create Kubernetes Manifests | Authored and annotated declarative `Deployment` (3 replicas) and `NodePort` `Service` YAML manifests defining container images, labels, and port 8080 routing. |
+| [`AWS_EKS_DEPLOYED_BACKEND.md`](AWS_EKS/AWS_EKS_DEPLOYED_BACKEND.md) | Deploy Backend with Kubernetes | Applied manifests with `kubectl`, configured IAM access policies for EKS console visibility, and verified Pod lifecycle events (`Scheduled`, `Pulling`, `Pulled`, `Created`, `Started`). |
